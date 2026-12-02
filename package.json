@@ -1,0 +1,75 @@
+{
+  "name": "react-season-fx",
+  "version": "0.1.0",
+  "description": "Lightweight canvas seasonal effects for React: snow, falling leaves, flower petals and fireflies, with date-range scheduling.",
+  "keywords": [
+    "react",
+    "snow",
+    "snowfall",
+    "leaves",
+    "petals",
+    "fireflies",
+    "seasonal",
+    "canvas",
+    "particles",
+    "christmas"
+  ],
+  "license": "MIT",
+  "author": "Shamal Iroshan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shamal-iroshan/react-season-fx.git"
+  },
+  "homepage": "https://github.com/shamal-iroshan/react-season-fx#readme",
+  "bugs": {
+    "url": "https://github.com/shamal-iroshan/react-season-fx/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "demo": "esbuild example/main.tsx --bundle --outfile=example/dist/main.js --servedir=example --watch",
+    "demo:build": "esbuild example/main.tsx --bundle --minify --outfile=example/dist/main.js"
+  },
+  "peerDependencies": {
+    "react": ">=17"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "react": "^19",
+    "react-dom": "^19.3.1",
+    "tsup": "^8",
+    "typescript": "^5",
+    "vitest": "^3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
