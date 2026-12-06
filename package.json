@@ -20,7 +20,7 @@
     "type": "git",
     "url": "git+https://github.com/shamal-iroshan/react-season-fx.git"
   },
-  "homepage": "https://github.com/shamal-iroshan/react-season-fx#readme",
+  "homepage": "https://shamal-iroshan.github.io/react-season-fx/",
   "bugs": {
     "url": "https://github.com/shamal-iroshan/react-season-fx/issues"
   },
@@ -53,8 +53,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "prepublishOnly": "npm run typecheck && npm test && npm run build",
-    "demo": "esbuild example/main.tsx --bundle --outfile=example/dist/main.js --servedir=example --watch",
-    "demo:build": "esbuild example/main.tsx --bundle --minify --outfile=example/dist/main.js"
+    "site": "esbuild site/main.tsx --bundle --outfile=site/dist/main.js --servedir=site --watch",
+    "site:build": "esbuild site/main.tsx --bundle --minify --outfile=site/dist/main.js"
   },
   "peerDependencies": {
     "react": ">=17"

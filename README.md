@@ -2,6 +2,8 @@
 
 Seasonal background effects for React: falling **snow**, autumn **leaves**, blossom **petals** and glowing **fireflies**. They are drawn on a single transparent canvas that never blocks clicks.
 
+**[Live playground and examples →](https://shamal-iroshan.github.io/react-season-fx/)**
+
 - Follows the seasons out of the box, or shows one effect all the time
 - Date-range schedules (`"12-01"` to `"01-06"`, specific dates, hours of the day)
 - Tune count, speed, size, colors and wind, or write your own effect
@@ -214,13 +216,15 @@ renderer.set(effects.snow(), { wind: 0.5 });
 
 ```bash
 npm install
-npm run demo        # interactive demo at http://localhost:8000
-npm test            # schedule and effect tests
+npm run site        # playground site at http://localhost:8000
+npm test            # schedule and engine tests
 npm run typecheck
 npm run build       # ESM + CJS + type definitions in dist/
 ```
 
 Publish with `npm publish`; `prepublishOnly` typechecks, tests and builds first.
+
+The playground site lives in `site/` and is deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`.
 
 ## License
 
