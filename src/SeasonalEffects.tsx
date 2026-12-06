@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { createEffectRenderer, type EffectRenderer } from "./engine";
 import { resolveEffect } from "./effects";
-import { NORTHERN_SEASONS, getScheduledEffect } from "./schedule";
+import { NORTHERN_SEASONS, getScheduledEffect, warnOnce } from "./schedule";
 import type { EffectInput, RenderOptions, ScheduleRule } from "./types";
 
 export interface SeasonalEffectsProps extends RenderOptions {
@@ -107,7 +107,17 @@ export function SeasonalEffects({
     : effect === "off"
       ? null
       : effect;
-  const definition = useMemo(() => (input == null ? null : resolveEffect(input)), [input]);
+  const definition = useMemo(() => {
+    if (input == null) return null;
+    try {
+      return resolveEffect(input);
+    } catch (error) {
+      // A decorative layer should never take the page down, e.g. over a typo
+      // in a schedule loaded from JSON. Show nothing and say why.
+      warnOnce(error instanceof Error ? error.message.replace(/^react-season-fx: /, "") : String(error));
+      return null;
+    }
+  }, [input]);
   const active = respectReducedMotion && reducedMotion ? null : definition;
   const activeName = active?.name ?? null;
 

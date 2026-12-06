@@ -56,7 +56,8 @@ function inHours(hours: ScheduleRule["hours"], date: Date): boolean {
 }
 
 const warned = new Set<string>();
-function warnOnce(message: string) {
+/** Logs `message` once per page load. Internal; not exported from the package. */
+export function warnOnce(message: string) {
   if (warned.has(message)) return;
   warned.add(message);
   console.warn(`react-season-fx: ${message}`);

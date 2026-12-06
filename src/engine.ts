@@ -73,8 +73,27 @@ export function createEffectRenderer(canvas: HTMLCanvasElement): EffectRenderer 
   const resize = () => {
     const rect = canvas.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const prevWidth = width;
+    const prevHeight = height;
     width = rect.width;
     height = rect.height;
+    if (particles.length && width > 0 && height > 0) {
+      if (prevWidth > 0 && prevHeight > 0) {
+        // Keep particles spread over the whole canvas when it changes size.
+        const sx = width / prevWidth;
+        const sy = height / prevHeight;
+        for (const p of particles) {
+          p.x *= sx;
+          p.y *= sy;
+        }
+      } else {
+        // Particles spawned while the canvas had no size all sit at 0,0; scatter them.
+        for (const p of particles) {
+          p.x = Math.random() * width;
+          p.y = Math.random() * height;
+        }
+      }
+    }
     canvas.width = Math.max(1, Math.round(width * dpr));
     canvas.height = Math.max(1, Math.round(height * dpr));
     ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -183,8 +202,11 @@ export function createEffectRenderer(canvas: HTMLCanvasElement): EffectRenderer 
 
     setPaused(next) {
       paused = next;
-      if (paused) stop();
-      else start();
+      if (paused) {
+        stop();
+        // Pausing before the first frame would otherwise leave the canvas blank.
+        draw();
+      } else start();
     },
 
     destroy() {
