@@ -238,7 +238,7 @@ npm stage list react-season-fx
 npm stage approve <stage-id>
 ```
 
-The playground site lives in `site/` and is deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`.
+The playground site lives in `site/` and is deployed to GitHub Pages by `.github/workflows/pages.yml` whenever a version tag is pushed, so it matches the release on npm. To redeploy it without a release, run the workflow by hand from the Actions tab.
 
 ## License
 
