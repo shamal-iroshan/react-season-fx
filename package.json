@@ -1,6 +1,6 @@
 {
   "name": "react-season-fx",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Snow effect, falling leaves, flower petals and fireflies for React and Next.js. A tiny canvas component that follows the seasons, with date-range scheduling.",
   "keywords": [
     "react",
