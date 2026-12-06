@@ -1,0 +1,43 @@
+name: Publish to npm
+
+# Publishes the package when a version tag (e.g. v0.1.1) is pushed:
+#   npm version patch && git push --follow-tags
+#
+# Uses npm trusted publishing (no token). One-time setup on npmjs.com:
+# package Settings → Trusted publishing → GitHub Actions,
+# repository shamal-iroshan/react-season-fx, workflow publish.yml.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write # lets the workflow prove its identity to npm
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - name: Use a recent npm (trusted publishing needs 11.5.1+)
+        run: npm install -g npm@latest
+      - run: npm ci
+      - name: Check the tag matches package.json
+        run: |
+          expected="v$(node -p "require('./package.json').version")"
+          if [ "$expected" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version ($expected)"
+            exit 1
+          fi
+      # prepublishOnly runs typecheck, tests and build first.
+      - run: npm publish

@@ -222,7 +222,16 @@ npm run typecheck
 npm run build       # ESM + CJS + type definitions in dist/
 ```
 
-Publish with `npm publish`; `prepublishOnly` typechecks, tests and builds first.
+### Releasing
+
+Releases are published to npm by `.github/workflows/publish.yml` when a version tag is pushed:
+
+```bash
+npm version patch        # or minor / major: bumps package.json, commits and tags
+git push --follow-tags
+```
+
+The workflow checks that the tag matches `package.json`, then runs `npm publish` (`prepublishOnly` typechecks, tests and builds first).
 
 The playground site lives in `site/` and is deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`.
 
