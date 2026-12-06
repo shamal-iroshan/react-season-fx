@@ -3,11 +3,43 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>react-season-fx: seasonal effects for React</title>
+    <title>React Snow Effect, Falling Leaves &amp; Petals | react-season-fx</title>
     <meta
       name="description"
-      content="Lightweight canvas seasonal effects for React: snow, falling leaves, flower petals and fireflies, with date-range scheduling. Live playground and examples."
+      content="Add a snow effect, falling leaves, flower petals or fireflies to any React or Next.js site. Tiny canvas component (~4 KB) that follows the seasons with date schedules. Live playground and copy-paste examples."
     />
+    <meta name="keywords" content="react snow effect, react snowfall, christmas snow react, next.js snow effect, falling leaves animation, petals animation, fireflies effect, seasonal effects, canvas particles" />
+    <link rel="canonical" href="https://shamal-iroshan.github.io/react-season-fx/" />
+    <meta name="theme-color" content="#0d1424" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="react-season-fx" />
+    <meta property="og:title" content="react-season-fx: snow, leaves, petals &amp; fireflies for React" />
+    <meta property="og:description" content="A tiny React component for seasonal background effects. Follows the seasons on its own. Try the live playground." />
+    <meta property="og:url" content="https://shamal-iroshan.github.io/react-season-fx/" />
+    <meta property="og:image" content="https://shamal-iroshan.github.io/react-season-fx/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="react-season-fx: snow, falling leaves, petals and fireflies for React" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="react-season-fx: snow, leaves, petals &amp; fireflies for React" />
+    <meta name="twitter:description" content="A tiny React component for seasonal background effects. Follows the seasons on its own." />
+    <meta name="twitter:image" content="https://shamal-iroshan.github.io/react-season-fx/og.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "react-season-fx",
+        "description": "Lightweight canvas seasonal effects for React: snow, falling leaves, flower petals and fireflies, with date-range scheduling.",
+        "url": "https://shamal-iroshan.github.io/react-season-fx/",
+        "codeRepository": "https://github.com/shamal-iroshan/react-season-fx",
+        "programmingLanguage": ["TypeScript", "JavaScript"],
+        "runtimePlatform": "React",
+        "license": "https://opensource.org/licenses/MIT",
+        "author": { "@type": "Person", "name": "Shamal Iroshan" }
+      }
+    </script>
     <link
       rel="icon"
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>"
@@ -122,6 +154,8 @@
       .card-body p { color: var(--muted); margin: 0 0 10px; font-size: 14px; }
       details summary { cursor: pointer; color: var(--accent); font-size: 14px; margin-bottom: 10px; }
 
+      .static { max-width: 760px; margin: 0 auto; padding: 64px 20px; }
+      .static pre { background: var(--code); padding: 14px; border-radius: 10px; overflow-x: auto; }
       .footer { text-align: center; color: var(--muted); padding: 32px 20px 48px; }
 
       @media (max-width: 860px) {
@@ -131,7 +165,28 @@
     </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="static">
+        <h1>React snow effect, falling leaves, petals and fireflies</h1>
+        <p>
+          react-season-fx is a tiny React component (about 4 KB gzipped) that draws seasonal effects on a transparent
+          canvas: snowfall for winter and Christmas, falling autumn leaves, spring blossom petals and summer fireflies.
+          It follows the seasons on its own, supports date-range schedules and hours of the day, works with Next.js and
+          SSR, never blocks clicks, and respects reduced-motion settings.
+        </p>
+        <pre><code>npm install react-season-fx</code></pre>
+        <pre><code>import { SeasonalEffects } from "react-season-fx";
+
+&lt;SeasonalEffects /&gt;            // follows the seasons
+&lt;SeasonalEffects effect="snow" /&gt; // always snow</code></pre>
+        <p>
+          <a href="https://github.com/shamal-iroshan/react-season-fx#readme">Documentation</a> ·
+          <a href="https://www.npmjs.com/package/react-season-fx">npm</a> ·
+          <a href="https://github.com/shamal-iroshan/react-season-fx">GitHub</a>
+        </p>
+        <noscript><p>Turn on JavaScript to use the live playground and examples.</p></noscript>
+      </main>
+    </div>
     <script src="./dist/main.js"></script>
   </body>
 </html>

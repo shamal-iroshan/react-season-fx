@@ -30,10 +30,11 @@ function App() {
 
       <main id="top">
         <section className="hero">
-          <h1>Seasonal effects for React</h1>
+          <h1>Snow, falling leaves, petals &amp; fireflies for React</h1>
           <p className="lead">
-            Falling snow, autumn leaves, blossom petals and fireflies on one transparent canvas. Follows the seasons on
-            its own, never blocks clicks, about 4&nbsp;KB gzipped.
+            A snow effect for Christmas, autumn leaves, spring petals and summer fireflies, drawn on one transparent
+            canvas. Follows the seasons on its own, works with Next.js and SSR, never blocks clicks, about 4&nbsp;KB
+            gzipped.
           </p>
           <div className="install">
             <CodeBlock label="bash" code="npm install react-season-fx" />

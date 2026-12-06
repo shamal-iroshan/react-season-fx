@@ -1,14 +1,31 @@
 # react-season-fx
 
-Seasonal background effects for React: falling **snow**, autumn **leaves**, blossom **petals** and glowing **fireflies**. They are drawn on a single transparent canvas that never blocks clicks.
+[![npm version](https://img.shields.io/npm/v/react-season-fx)](https://www.npmjs.com/package/react-season-fx)
+[![bundle size](https://img.shields.io/bundlephobia/minzip/react-season-fx)](https://bundlephobia.com/package/react-season-fx)
+[![types](https://img.shields.io/npm/types/react-season-fx)](https://www.npmjs.com/package/react-season-fx)
+[![license](https://img.shields.io/npm/l/react-season-fx)](https://github.com/shamal-iroshan/react-season-fx/blob/main/LICENSE)
 
-**[Live playground and examples →](https://shamal-iroshan.github.io/react-season-fx/)**
+Add a **snow effect**, falling autumn **leaves**, spring blossom **petals** or summer **fireflies** to any React or Next.js site. Everything is drawn on one transparent canvas that never blocks clicks, and it can switch effects with the seasons on its own.
+
+[![react-season-fx: snow, falling leaves, petals and fireflies for React](https://raw.githubusercontent.com/shamal-iroshan/react-season-fx/main/site/og.png)](https://shamal-iroshan.github.io/react-season-fx/)
+
+**[Try the live playground and examples →](https://shamal-iroshan.github.io/react-season-fx/)**
 
 - Follows the seasons out of the box, or shows one effect all the time
-- Date-range schedules (`"12-01"` to `"01-06"`, specific dates, hours of the day)
-- Tune count, speed, size, colors and wind, or write your own effect
+- Date-range schedules (`"12-01"` to `"01-06"`, specific dates, hours of the day), for Christmas snow or summer-night fireflies
+- Tune count, speed, size, colors and wind, or write your own effect (rain, confetti, …)
 - No dependencies, about 4 KB gzipped, works with SSR and the Next.js App Router
 - Shows nothing to visitors who ask for reduced motion (you can turn this off)
+
+## Why react-season-fx?
+
+If all you need is snow, a snow-only component such as [react-snowfall](https://www.npmjs.com/package/react-snowfall) works well. react-season-fx is for when you want more than one season:
+
+- **Four built-in effects** (snow, leaves, petals, fireflies), drawn with canvas shapes, so no image assets are needed
+- **Scheduling built in**: one `<SeasonalEffects />` shows the right effect for the time of year, in either hemisphere, and switches over on its own
+- **Holiday rules**: show heavier snow only from 24 to 26 December, or fireflies only after dark
+- **Custom effects** use the same engine: describe the particle ranges, then move and draw one particle
+- **Accessible by default**: respects `prefers-reduced-motion`, is hidden from screen readers and never captures clicks
 
 ## Install
 
