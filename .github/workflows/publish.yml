@@ -1,11 +1,15 @@
 name: Publish to npm
 
-# Publishes the package when a version tag (e.g. v0.1.1) is pushed:
+# Stages a release on npm when a version tag (e.g. v0.1.1) is pushed:
 #   npm version patch && git push --follow-tags
+# The staged version goes live once approved with 2FA:
+#   npm stage list react-season-fx
+#   npm stage approve <stage-id>
 #
 # Uses npm trusted publishing (no token). One-time setup on npmjs.com:
-# package Settings → Trusted publishing → GitHub Actions,
+# package Settings → Trusted Publisher → GitHub Actions,
 # repository shamal-iroshan/react-season-fx, workflow publish.yml.
+# Only `npm stage publish` needs to be allowed there.
 
 on:
   push:
@@ -39,5 +43,9 @@ jobs:
             echo "::error::Tag $GITHUB_REF_NAME does not match package.json version ($expected)"
             exit 1
           fi
-      # prepublishOnly runs typecheck, tests and build first.
-      - run: npm publish
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      # Staged publishing: the version waits on npm until a maintainer
+      # approves it with 2FA (npmjs.com, or `npm stage approve <stage-id>`).
+      - run: npm stage publish

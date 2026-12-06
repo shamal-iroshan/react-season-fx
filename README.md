@@ -231,7 +231,12 @@ npm version patch        # or minor / major: bumps package.json, commits and tag
 git push --follow-tags
 ```
 
-The workflow checks that the tag matches `package.json`, then runs `npm publish` (`prepublishOnly` typechecks, tests and builds first).
+The workflow checks that the tag matches `package.json`, typechecks, tests and builds, then stages the version on npm with `npm stage publish`. A staged version goes live once a maintainer approves it with 2FA:
+
+```bash
+npm stage list react-season-fx
+npm stage approve <stage-id>
+```
 
 The playground site lives in `site/` and is deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`.
 
