@@ -1,6 +1,6 @@
 {
   "name": "react-season-fx",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lightweight canvas seasonal effects for React: snow, falling leaves, flower petals and fireflies, with date-range scheduling.",
   "keywords": [
     "react",
