@@ -19,7 +19,7 @@ Add a **snow effect**, falling autumn **leaves**, spring blossom **petals** or s
 
 ## Why react-season-fx?
 
-If all you need is snow, a snow-only component such as [react-snowfall](https://www.npmjs.com/package/react-snowfall) works well. react-season-fx is for when you want more than one season:
+react-season-fx covers every season, not just winter:
 
 - **Four built-in effects** (snow, leaves, petals, fireflies), drawn with canvas shapes, so no image assets are needed
 - **Scheduling built in**: one `<SeasonalEffects />` shows the right effect for the time of year, in either hemisphere, and switches over on its own
